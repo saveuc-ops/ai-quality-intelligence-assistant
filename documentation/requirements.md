@@ -213,14 +213,14 @@ The project will include a Power BI dashboard to visualize data quality metrics,
 
 ## 8. Success Criteria
 The MVP will be considered successful when:
-    1. A user can upload a valid CSV file.
-    2. The application profiles the uploaded dataset.
-    3. The validation engine identifies the defined data quality issues.
-    4. Quality metrics are calculated consistently.
-    5. AI explanations accurately reflect the validation results.
-    6. A downloadable findings report is available.
-    7. Automated tests demonstrate that validation rules work as expected.
-    8. Project documentation and a Power BI dashboard are available.
+1. A user can upload a valid CSV file.
+2. The application profiles the uploaded dataset.
+3. The validation engine identifies the defined data quality issues.
+4. Quality metrics are calculated consistently.
+5. AI explanations accurately reflect the validation results.
+6. A downloadable findings report is available.
+7. Automated tests demonstrate that validation rules work as expected.
+8. Project documentation and a Power BI dashboard are available.
 
 
 ## 9. Proposed Technology Stack
