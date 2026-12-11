@@ -8,17 +8,17 @@ Version: 1.0
 Date: December 11, 2026
 Project Track: Forward Deployed Engineering
 
-1. Business Problem
+## 1. Business Problem
 Northstar Retail relies on order and customer data to support daily business operations and reporting.
 However, inaccurate, incomplete, duplicated, or improperly formatted data can lead to unreliable reporting, operational inefficiencies, and poor business decisions.
 Business users need a simple way to identify data quality problems, understand their potential business impact, and determine what corrective actions should be taken.
 Currently, identifying these issues may require manual inspection and technical assistance.
 
-2. Project Objective
+## 2. Project Objective
 Develop an AI-assisted Data Quality Intelligence Assistant that analyzes uploaded CSV files, identifies data quality issues, calculates measurable quality metrics, and translates technical findings into understandable business explanations.
 The application will combine deterministic Python-based validation with generative AI to help business users understand and prioritize data quality issues.
 
-3. Target Users
+## 3. Target Users
 - Business analysts
 - Data analysts
 - Quality assurance professionals
@@ -51,7 +51,7 @@ The project will use a synthetic retail orders dataset created for Northstar Ret
 
 These issues will be used to test the assistant's ability to identify, validate, summarize, and explain data quality problems.
 
-5. Functional Requirements
+## 5. Functional Requirements
 FR-01: CSV Upload
 Users must be able to upload a CSV file through the application.
 
@@ -86,7 +86,7 @@ Users must be able to review and download a report containing data quality findi
 FR-07: Dashboard
 The project will include a Power BI dashboard to visualize data quality metrics, issue categories, and trends where applicable.
 
-6. Data Quality and AI Guardrails
+## 6. Data Quality and AI Guardrails
 - Python and SQL validation logic will determine actual data quality findings.
 - AI will explain findings but will not independently determine record counts or validation results.
 - AI must not invent data quality issues.
@@ -94,7 +94,7 @@ The project will include a Power BI dashboard to visualize data quality metrics,
 - Synthetic data will be used throughout development and demonstrations.
 - API keys and credentials must never be committed to GitHub.
 
-7. Non-Functional Requirements
+## 7. Non-Functional Requirements
 - The application should have a simple, user-friendly interface.
 - Validation results should be repeatable and consistent.
 - The application should handle missing and unexpected input gracefully.
@@ -103,7 +103,7 @@ The project will include a Power BI dashboard to visualize data quality metrics,
 - Project documentation should explain architecture, requirements, and testing.
 
 
-8. Success Criteria
+## 8. Success Criteria
 The MVP will be considered successful when:
     1. A user can upload a valid CSV file.
     2. The application profiles the uploaded dataset.
@@ -127,7 +127,7 @@ The MVP will be considered successful when:
 - **GitHub:** Version control
 
 
-10. Project Scope
+## 10. Project Scope
 
 Included in MVP:
 - CSV ingestion
