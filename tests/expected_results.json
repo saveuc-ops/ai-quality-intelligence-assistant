@@ -1,0 +1,18 @@
+{
+    "dataset":{
+        "total_records": 500,
+        "affected_records": 50,
+        "clean_records": 450
+    },
+"defects":{
+    "missing_required_value": 10,
+    "duplicate_identifier_records": 6,
+    "duplicate_identifier_groups": 3,
+    "invalid_identifier_format": 8,
+    "invalid_date": 3,
+    "date_outside_range": 3,
+    "invalid_numeric_value": 8,
+    "invalid_categorical_value": 6,
+    "invalid_email": 6
+    }
+}
