@@ -14,6 +14,8 @@ from collections import Counter
 
 import csv
 
+from src.quality_intelligence import load_sql_report, generate_business_insights
+
 
 # Locate the project root
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -115,3 +117,96 @@ def test_clean_dataset_has_no_defects():
 
     assert len(clean_records) == 500
     assert len(findings) == 0
+
+
+def test_four_business_insights_are_generated():
+
+    report = load_sql_report()
+
+    insights = generate_business_insights(report)
+
+    assert len(insights) == 4
+
+
+def test_business_insight_finding_total_matches_sql_report():
+
+    report = load_sql_report()
+
+    insights = generate_business_insights(report)
+
+    insight_total = sum(
+        item["finding_count"] for item in insights
+    )
+
+    assert insight_total == report["total_findings"]
+
+    assert insight_total == 47
+
+
+def test_business_insight_finding_total_matches_sql_report():
+
+    report = load_sql_report()
+
+    insights = generate_business_insights(report)
+
+    insight_total = sum(
+        item["finding_count"] for item in insights
+    )
+
+    assert insight_total == report["total_findings"]
+
+    assert insight_total == 47
+
+
+def test_business_area_priorities():
+
+    report = load_sql_report()
+
+    insights = generate_business_insights(report)
+
+    actual_priorities = {
+        item["business_area"]: item["priority"]
+        for item in insights
+    }
+
+    expected_priorities = {
+        "Record Identity and Traceability": "High",
+        "Order and Transaction Accuracy": "High",
+        "Order Processing and Fulfillment": "Medium",
+        "Customer Communication": "Medium"
+    }
+
+    assert actual_priorities == expected_priorities
+
+
+def test_business_insights_include_required_details():
+
+    report = load_sql_report()
+
+    insights = generate_business_insights(report)
+
+    for item in insights:
+        assert item["business_impact"].strip() != ""
+        assert item["recommended_action"].strip() != ""
+        assert item["status"] == "Needs Review"
+
+
+def test_business_area_finding_counts():
+
+    report = load_sql_report()
+
+    insights = generate_business_insights(report)
+
+    actual_counts = {
+        item["business_area"]: item["finding_count"]
+        for item in insights
+    }
+
+    expected_counts = {
+        "Record Identity and Traceability": 21,
+        "Order and Transaction Accuracy": 14,
+        "Order Processing and Fulfillment": 6,
+        "Customer Communication": 6
+    }
+
+    assert actual_counts == expected_counts
