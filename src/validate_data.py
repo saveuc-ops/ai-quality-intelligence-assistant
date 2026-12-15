@@ -1,3 +1,5 @@
+# Run Python quality checks
+
 import csv
 import re # Checks identifier formats and email patterns
 from datetime import datetime, date

@@ -1,3 +1,5 @@
+# Generate synthetic data
+
 import random
 import csv
 from datetime import date, timedelta
