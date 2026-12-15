@@ -45,7 +45,7 @@ Streamlit dashboard.
 ai-quality-intelligence-assistant/
 │
 ├── data/              # Synthetic datasets and SQL quality reports
-├── documentation/    # Project requirements and documentation
+├── documentation/     # Project requirements and documentation
 ├── powerbi/           # Power BI project files
 ├── sql/               # SQL validation checks and database scripts
 ├── src/               # Python application and validation logic
