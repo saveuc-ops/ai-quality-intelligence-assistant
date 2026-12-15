@@ -1,6 +1,8 @@
 # Executes SQL data quality checks against the SQLite database.
 
+import json
 import sqlite3
+
 from pathlib import Path
 
 
@@ -10,6 +12,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DB_FILE = BASE_DIR / "data" / "northstar_quality.db"
 
 SQL_FILE = BASE_DIR / "sql" / "quality_checks.sql"
+
+REPORT_FILE = BASE_DIR / "data" / "northstar_quality_report.json"
 
 
 def run_sql_checks():
@@ -63,6 +67,7 @@ def run_sql_checks():
         )
 
     # Execute each SQL statement and retrieve its results
+    check_results = []
     for index, statement in enumerate(statements):
         # Display the quality check name
         print("\n" + "=" * 50)
@@ -86,6 +91,27 @@ def run_sql_checks():
         # Display the results of each SQL check
         column_names = [column[0] for column in cursor.description]
 
+        # Convert SQL results into a list of dictionaries
+        result_details = [
+
+            dict(zip(column_names, row))
+
+            for row in results
+
+        ]
+
+        # Store the current check and its results
+        check_results.append({
+
+            "check_name": check_names[index],
+
+            "finding_count": record_count,
+
+            "results": result_details
+
+        })
+
+
         print("\n" + " | ".join(column_names))
         print("-" * 50)
 
@@ -93,6 +119,50 @@ def run_sql_checks():
             print(" | ".join(str(value) for value in row))
         
         print()
+
+    # Calculate overall data quality summary metrics
+    total_findings = sum(
+
+        check["finding_count"]
+
+        for check in check_results
+
+    )
+
+    checks_with_findings = sum(
+
+        1
+
+        for check in check_results
+
+        if check["finding_count"] > 0
+
+    )
+
+    # Assemble the complete data quality report
+    report = {
+
+        "report_name": "Northstar Retail Data Quality Report",
+
+        "database_file": DB_FILE.name,
+
+        "total_checks": len(check_results),
+
+        "checks_with_findings": checks_with_findings,
+
+        "total_findings": total_findings,
+
+        "checks": check_results
+
+    }
+
+    # Save the data quality report as a JSON file
+    with open(REPORT_FILE, "w", encoding="utf-8") as report_file:
+
+        json.dump(report, report_file, indent=4)
+
+
+    print(f"\nJSON quality report saved to: {REPORT_FILE}")
     
     # Close the database connection
     connection.close()

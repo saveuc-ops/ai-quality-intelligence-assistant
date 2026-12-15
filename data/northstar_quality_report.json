@@ -1,0 +1,223 @@
+{
+    "report_name": "Northstar Retail Data Quality Report",
+    "database_file": "northstar_quality.db",
+    "total_checks": 10,
+    "checks_with_findings": 9,
+    "total_findings": 47,
+    "checks": [
+        {
+            "check_name": "MISSING ORDER IDs",
+            "finding_count": 0,
+            "results": [
+                {
+                    "missing_order_id_count": 0
+                }
+            ]
+        },
+        {
+            "check_name": "DUPLICATE ORDER-LINE IDENTIFIERS",
+            "finding_count": 3,
+            "results": [
+                {
+                    "order_line_id": "LINE0067",
+                    "duplicate_count": 2
+                },
+                {
+                    "order_line_id": "LINE0146",
+                    "duplicate_count": 2
+                },
+                {
+                    "order_line_id": "LINE0281",
+                    "duplicate_count": 2
+                }
+            ]
+        },
+        {
+            "check_name": "MISSING CUSTOMER IDs",
+            "finding_count": 10,
+            "results": [
+                {
+                    "missing_customer_id_count": 10
+                }
+            ]
+        },
+        {
+            "check_name": "INVALID ORDER DATES",
+            "finding_count": 3,
+            "results": [
+                {
+                    "order_id": "ORD1328",
+                    "order_date": "2025-13-45"
+                },
+                {
+                    "order_id": "ORD1235",
+                    "order_date": "2025-13-45"
+                },
+                {
+                    "order_id": "ORD1296",
+                    "order_date": "2025-13-45"
+                }
+            ]
+        },
+        {
+            "check_name": "INVALID QUANTITIES",
+            "finding_count": 4,
+            "results": [
+                {
+                    "order_id": "ORD1099",
+                    "quantity": "0"
+                },
+                {
+                    "order_id": "ORD1013",
+                    "quantity": "0"
+                },
+                {
+                    "order_id": "ORD1221",
+                    "quantity": "0"
+                },
+                {
+                    "order_id": "ORD1235",
+                    "quantity": "0"
+                }
+            ]
+        },
+        {
+            "check_name": "INVALID UNIT PRICES",
+            "finding_count": 4,
+            "results": [
+                {
+                    "order_id": "ORD1058",
+                    "unit_price": "-10.0"
+                },
+                {
+                    "order_id": "ORD1048",
+                    "unit_price": "-10.0"
+                },
+                {
+                    "order_id": "ORD1073",
+                    "unit_price": "-10.0"
+                },
+                {
+                    "order_id": "ORD1131",
+                    "unit_price": "-10.0"
+                }
+            ]
+        },
+        {
+            "check_name": "INVALID ORDER STATUSES",
+            "finding_count": 6,
+            "results": [
+                {
+                    "order_id": "ORD1143",
+                    "status": "On Hold"
+                },
+                {
+                    "order_id": "ORD1016",
+                    "status": "On Hold"
+                },
+                {
+                    "order_id": "ORD1141",
+                    "status": "On Hold"
+                },
+                {
+                    "order_id": "ORD1059",
+                    "status": "On Hold"
+                },
+                {
+                    "order_id": "ORD1248",
+                    "status": "On Hold"
+                },
+                {
+                    "order_id": "ORD1180",
+                    "status": "On Hold"
+                }
+            ]
+        },
+        {
+            "check_name": "INVALID EMAIL ADDRESSES",
+            "finding_count": 6,
+            "results": [
+                {
+                    "order_id": "ORD1013",
+                    "email": "invalid-email"
+                },
+                {
+                    "order_id": "ORD1123",
+                    "email": "invalid-email"
+                },
+                {
+                    "order_id": "ORD1221",
+                    "email": "invalid-email"
+                },
+                {
+                    "order_id": "ORD1195",
+                    "email": "invalid-email"
+                },
+                {
+                    "order_id": "ORD1070",
+                    "email": "invalid-email"
+                },
+                {
+                    "order_id": "ORD1192",
+                    "email": "invalid-email"
+                }
+            ]
+        },
+        {
+            "check_name": "INVALID IDENTIFIER FORMATS",
+            "finding_count": 8,
+            "results": [
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                },
+                {
+                    "identifier_type": "customer_id",
+                    "identifier_value": "CUSTABC"
+                }
+            ]
+        },
+        {
+            "check_name": "ORDER DATES OUTSIDE APPROVED RANGE",
+            "finding_count": 3,
+            "results": [
+                {
+                    "order_id": "ORD1343",
+                    "order_date": "2026-01-15"
+                },
+                {
+                    "order_id": "ORD1105",
+                    "order_date": "2026-01-15"
+                },
+                {
+                    "order_id": "ORD1144",
+                    "order_date": "2026-01-15"
+                }
+            ]
+        }
+    ]
+}
