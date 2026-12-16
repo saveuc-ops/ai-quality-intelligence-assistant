@@ -1,4 +1,4 @@
-# ai-quality-intelligence-assistant
+# AI Quality Intelligence Assistant
 
 An AI-assisted data quality intelligence application that uses Python, SQL and generative AI to identify data anomalies, explain business impact and recommend corrective actions.
 
@@ -6,6 +6,8 @@ An AI-assisted data quality intelligence application that uses Python, SQL and g
 
 The AI Quality Intelligence Assistant demonstrates how data quality
 validation can be transformed into actionable business intelligence.
+
+Retail organizations need reliable order data to support reporting and operations. However, identifying data quality issues is only part of the challenge; understanding their potential business impact and determining appropriate corrective actions is equally important.
 
 Built around a fictional retail company, Northstar Retail, the
 application analyzes 500 synthetic order-line records covering
@@ -16,8 +18,7 @@ automated testing, and Google's Gemini generative AI to identify
 data quality issues, organize findings by business impact, and
 generate business-friendly explanations.
 
-The application presents these insights through an interactive
-Streamlit dashboard.
+The application presents these insights through an interactive Streamlit and Power BI dashboards.
 
 ## Key Features
 
@@ -28,6 +29,7 @@ Streamlit dashboard.
 - Groups findings into four business-impact areas and assigns risk-based priorities.
 - Uses Google Gemini to generate business-friendly explanations.
 - Displays quality metrics, findings, and recommended actions in an interactive Streamlit dashboard.
+- Provides a Power BI dashboard displaying quality metrics, business priorities, and recommended corrective actions.
 
 ## Technology Stack
 
@@ -36,6 +38,7 @@ Streamlit dashboard.
 - **pytest:** Automated testing.
 - **Google Gemini API:** AI-powered business explanations.
 - **Streamlit:** Interactive application and dashboard.
+- **Power BI:** Business intelligence dashboard and data visualization.
 - **python-dotenv:** Secure environment variable management.
 - **Git and GitHub:** Version control and project hosting.
 
@@ -44,16 +47,41 @@ Streamlit dashboard.
 ```text
 ai-quality-intelligence-assistant/
 │
-├── data/              # Synthetic datasets and SQL quality reports
-├── documentation/     # Project requirements and documentation
-├── powerbi/           # Power BI project files
-├── sql/               # SQL validation checks and database scripts
-├── src/               # Python application and validation logic
-├── tests/             # Automated tests and expected results
+├── data/
+│   ├── northstar_retail_orders.csv
+│   ├── northstar_retail_orders_clean.csv
+│   ├── northstar_quality.db
+│   ├── northstar_quality_report.json
+│   └── northstar_business_insights.csv
 │
-├── app.py             # Streamlit dashboard
-├── requirements.txt   # Python dependencies
-└── README.md          # Project overview and instructions
+├── documentation/
+│   ├── requirements.md
+│   └── system_design.md
+│
+├── powerbi/
+│   └── Northstar_Retail_Quality_Intelligence_Dashboard.pbix
+│
+├── sql/
+│   └── quality_checks.sql
+│
+├── src/
+│   ├── generate_data.py
+│   ├── verify_dataset.py
+│   ├── validate_data.py
+│   ├── load_to_sqlite.py
+│   ├── run_sql_checks.py
+│   ├── quality_intelligence.py
+│   ├── gemini_explainer.py
+│   └── export_business_insights.py
+│
+├── tests/
+│   ├── expected_results.json
+│   └── test_data_quality.py
+│
+├── .gitignore              # Excludes local environment files and secrets
+├── app.py
+├── requirements.txt
+└── README.md
 ```
 
 ## Getting Started
@@ -64,6 +92,8 @@ Follow these steps to set up and run the application locally.
 
 ```bash
 git clone https://github.com/saveuc-ops/ai-quality-intelligence-assistant.git
+```
+```bash
 cd ai-quality-intelligence-assistant
 ```
 
@@ -107,6 +137,8 @@ python -m streamlit run app.py
 
 The project includes automated tests to verify data quality validation and business intelligence functionality.
 
+Tests cover dataset integrity, expected defect counts, validation rules, duplicate identifier handling, business insight generation, and reporting functionality.
+
 Run the test suite from the project root directory:
 
 ```bash
@@ -122,3 +154,4 @@ All 37 automated tests passed during the latest project validation.
 - Google Gemini generates explanations based on validated data quality findings.
 - AI-generated recommendations support human decision-making and do not automatically modify source data.
 - API credentials are stored in a local `.env` file and are not committed to the repository.
+- Python and SQL establish the findings; Gemini explains their potential business significance.
