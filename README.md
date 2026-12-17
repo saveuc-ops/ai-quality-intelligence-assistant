@@ -20,6 +20,17 @@ generate business-friendly explanations.
 
 The application presents these insights through interactive Streamlit and Power BI dashboards.
 
+## How It Works
+
+The application follows a multi-stage data quality and intelligence workflow:
+
+1. **Data Generation:** Generates 500 synthetic retail order-line records for analysis.
+2. **Python Validation:** Applies data quality rules to identify missing values, duplicate identifiers, invalid formats, and other data defects.
+3. **SQL Validation:** Loads the dataset into SQLite and executes 10 SQL-based data quality checks.
+4. **Quality Intelligence:** Uses `quality_intelligence.py` to map SQL findings to business-impact areas, assign priority levels, explain potential business impact, and define recommended business actions.
+5. **AI-Powered Explanations:** Uses Google Gemini to generate business-friendly explanations of validated findings.
+6. **Business Intelligence:** Presents quality metrics, prioritized findings, and recommended actions through Streamlit and Power BI dashboards.
+
 ## Key Features
 
 - Generates a reproducible dataset of 500 synthetic retail order-line records.
