@@ -41,6 +41,25 @@ The Northstar Retail AI Quality Intelligence Assistant demonstrates the followin
 - **37 automated tests passed:** Verified application functionality and data quality validation logic.
 - **4 business-impact categories:** Organized quality findings into business areas with assigned priority levels and recommended actions.
 
+## Application Screenshots
+
+### 1. Streamlit Dashboard Overview
+![Northstar dashboard overview](screenshots/streamlit_overview.png)
+
+### 2. Business Area Analysis
+![Findings by business area](screenshots/streamlit_business_area_analysis.png)
+
+### 3. High-Priority Findings
+![High-priority findings and recommended actions](screenshots/streamlit_high_priority_findings.png)
+
+### 4. Medium-Priority Findings
+![Medium-priority findings and recommended actions](screenshots/streamlit_medium_priority_findings.png)
+
+### 5. Gemini AI Explanations
+![Gemini AI explanations 1 and 2](screenshots/streamlit_gemini_explanations_1_2.png)
+
+![Gemini AI explanations 3 and 4](screenshots/streamlit_gemini_explanations_3_4.png)
+
 ## Key Features
 
 - Generates a reproducible dataset of 500 synthetic retail order-line records.
