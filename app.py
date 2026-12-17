@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from src.quality_intelligence import generate_business_insights
 from src.gemini_explainer import explain_business_insights
+import plotly.express as px
 
 # Configure the dashboard page.
 st.set_page_config(
@@ -119,14 +120,28 @@ st.header("Business Impact Analysis")
 
 
 # Display findings by business area.
+
 st.subheader("Findings by Business Area")
 
-st.bar_chart(
+fig = px.bar(
     chart_data,
-    x="Business Area",
-    y="Findings",
-    horizontal=True
+    x="Findings",
+    y="Business Area",
+    orientation="h",
+    text="Findings"
 )
+
+fig.update_layout(
+    height=350,
+    margin=dict(l=220, r=30, t=20, b=40),
+    yaxis=dict(automargin=True),
+    xaxis_title="Number of Findings",
+    yaxis_title="",
+    showlegend=False
+    
+)
+
+st.plotly_chart(fig, use_container_width=True)
 
 
 # Display detailed SQL validation results.
