@@ -18,7 +18,7 @@ automated testing, and Google's Gemini generative AI to identify
 data quality issues, organize findings by business impact, and
 generate business-friendly explanations.
 
-The application presents these insights through an interactive Streamlit and Power BI dashboards.
+The application presents these insights through interactive Streamlit and Power BI dashboards.
 
 ## Key Features
 
