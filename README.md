@@ -31,6 +31,16 @@ The application follows a multi-stage data quality and intelligence workflow:
 5. **AI-Powered Explanations:** Uses Google Gemini to generate business-friendly explanations of validated findings.
 6. **Business Intelligence:** Presents quality metrics, prioritized findings, and recommended actions through Streamlit and Power BI dashboards.
 
+## Project Results
+
+The Northstar Retail AI Quality Intelligence Assistant demonstrates the following results:
+
+- **500 synthetic records analyzed:** Generated a retail order-line dataset covering 12 months of activity.
+- **50 records affected:** Identified records containing data quality issues through Python validation.
+- **10 SQL quality checks:** Executed SQL-based checks to identify and report data quality findings.
+- **37 automated tests passed:** Verified application functionality and data quality validation logic.
+- **4 business-impact categories:** Organized quality findings into business areas with assigned priority levels and recommended actions.
+
 ## Key Features
 
 - Generates a reproducible dataset of 500 synthetic retail order-line records.
