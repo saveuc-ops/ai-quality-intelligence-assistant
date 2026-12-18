@@ -60,6 +60,12 @@ The Northstar Retail AI Quality Intelligence Assistant demonstrates the followin
 
 ![Gemini AI explanations 3 and 4](screenshots/streamlit_gemini_explanations_3_4.png)
 
+### Power BI Dashboard
+
+The Power BI dashboard provides a business intelligence view of data quality findings, business impact areas, priority levels, and recommended corrective actions.
+
+![Northstar Retail Power BI Dashboard](screenshots/powerbi_dashboard.png)
+
 ## Key Features
 
 - Generates a reproducible dataset of 500 synthetic retail order-line records.
